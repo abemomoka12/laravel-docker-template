@@ -10,4 +10,5 @@ class TodoController extends Controller
     {
         return view('todo.index');
     }
+    
 }
