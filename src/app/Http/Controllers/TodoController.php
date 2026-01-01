@@ -12,8 +12,8 @@ class TodoController extends Controller
         // dd('Hello World!');
         $todo = new Todo();
         $todos = $todo->all();
-        dd($todos);
+        // dd($todos);
 
-        return view('todo.index');
+        return view('todo.index', ['todos' => $todos]);
     }
 }
