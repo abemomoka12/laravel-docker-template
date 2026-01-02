@@ -9,7 +9,6 @@ class TodoController extends Controller
 {
     public function index()
     {
-        // dd('Hello World!');
         $todo = new Todo();
         $todos = $todo->all();
         // dd($todos);
