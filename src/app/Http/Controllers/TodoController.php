@@ -43,7 +43,7 @@ class TodoController extends Controller
 
         $this->todo->save();
         // 旧：$todo->save();
-        
+
         return redirect()->route('todo.index');
     }
 
@@ -56,6 +56,16 @@ class TodoController extends Controller
         // 旧：$todo = $model->find($id);
 
         return view('todo.show', ['todo' => $todo]);
+    }
+
+    public function edit($id)
+    {
+        // TODO: 編集対象のレコードの情報を持つTodoモデルのインスタンスを取得
+        $todo = $this->todo->find($id);
+
+        // dd($todo);
+        return view('todo.edit', ['todo' => $todo]);
+        
     }
 
 
