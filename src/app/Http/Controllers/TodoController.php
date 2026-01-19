@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 
 class TodoController extends Controller
 {
+    private $todo;
+
     public function __construct(Todo $todo)
     {
         $this->todo = $todo;
@@ -16,7 +18,9 @@ class TodoController extends Controller
     public function index()
     {
         $todo = new Todo();
-        $todos = $todo->all();
+
+        $todos = $this->todo->all();
+        // 旧：$todos = $todo->all();
         // dd($todos);
 
         return view('todo.index', ['todos' => $todos]);
@@ -33,18 +37,28 @@ class TodoController extends Controller
         $inputs = $request->all();
         // dd($inputs);
         $todo = new Todo(); 
-        $todo->fill($inputs);
-        $todo->save();
+
+        $this->todo->fill($inputs);
+        // 旧：$todo->fill($inputs);
+
+        $this->todo->save();
+        // 旧：$todo->save();
+        
         return redirect()->route('todo.index');
     }
 
     public function show($id)
     {
         // dd($id);
-        $model = new Todo();
-        $todo = $model->find($id);
+        // 削除：$model = new Todo();
+
+        $todo = $this->todo->find($id);
+        // 旧：$todo = $model->find($id);
+
         return view('todo.show', ['todo' => $todo]);
     }
+
+
 
 }
 
