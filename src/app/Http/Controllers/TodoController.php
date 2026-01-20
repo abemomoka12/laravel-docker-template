@@ -36,7 +36,7 @@ class TodoController extends Controller
     {
         $inputs = $request->all();
         // dd($inputs);
-        $todo = new Todo(); 
+        // 旧：$todo = new Todo(); 
 
         $this->todo->fill($inputs);
         // 旧：$todo->fill($inputs);
@@ -66,6 +66,18 @@ class TodoController extends Controller
         // dd($todo);
         return view('todo.edit', ['todo' => $todo]);
         
+    }
+
+    public function update(Request $request, $id) 
+    // 第1引数: リクエスト情報の取得　第2引数: ルートパラメータの取得
+    {
+        // TODO: リクエストされた値を取得
+        $inputs = $request->all();
+        // dd($inputs);
+        $todo = $this->todo->find($id);
+        $todo->fill($inputs)->save();
+
+        return redirect()->route('todo.show', $todo->id);
     }
 
 
