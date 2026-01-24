@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-// use Illuminate\Http\Request;
+use App\Http\Requests\TodoRequest;
 use App\Todo;
-use Illuminate\Http\Request;
+// use Illuminate\Http\Request;
 
 class TodoController extends Controller
 {
@@ -15,9 +15,11 @@ class TodoController extends Controller
         $this->todo = $todo;
     }
 
+
+
     public function index()
     {
-        $todo = new Todo();
+        // 削除：$todo = new Todo();
 
         $todos = $this->todo->all();
         // 旧：$todos = $todo->all();
@@ -26,13 +28,17 @@ class TodoController extends Controller
         return view('todo.index', ['todos' => $todos]);
     }
 
+
+
     public function create()
     {
         return view('todo.create');
         // dd('新規作成画面のルート実行！');
     }
 
-    public function store(Request $request)
+
+
+    public function store(TodoRequest $request)
     {
         $inputs = $request->all();
         // dd($inputs);
@@ -47,6 +53,8 @@ class TodoController extends Controller
         return redirect()->route('todo.index');
     }
 
+
+
     public function show($id)
     {
         // dd($id);
@@ -58,6 +66,8 @@ class TodoController extends Controller
         return view('todo.show', ['todo' => $todo]);
     }
 
+
+
     public function edit($id)
     {
         // TODO: 編集対象のレコードの情報を持つTodoモデルのインスタンスを取得
@@ -68,7 +78,9 @@ class TodoController extends Controller
         
     }
 
-    public function update(Request $request, $id) 
+
+
+    public function update(TodoRequest $request, $id) 
     // 第1引数: リクエスト情報の取得　第2引数: ルートパラメータの取得
     {
         // TODO: リクエストされた値を取得
