@@ -93,6 +93,15 @@ class TodoController extends Controller
     }
 
 
+    public function delete($id)
+    {
+        // dd('削除のルート実行！');
+        // TODO: 削除対象のレコードの情報を持つTodoモデルのインスタンスを取得
+        $todo = $this->todo->find($id);
+        $todo->delete();
+        return redirect()->route('todo.index');
+
+    }
 
 }
 
