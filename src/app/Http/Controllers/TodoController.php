@@ -40,6 +40,7 @@ class TodoController extends Controller
 
     public function store(TodoRequest $request)
     {
+
         $inputs = $request->all();
         // dd($inputs);
         // 旧：$todo = new Todo(); 
@@ -49,6 +50,7 @@ class TodoController extends Controller
 
         $this->todo->save();
         // 旧：$todo->save();
+        // オブジェクトの状態をDBに保存するinsert文を実行
 
         return redirect()->route('todo.index');
     }
@@ -70,8 +72,8 @@ class TodoController extends Controller
 
     public function edit($id)
     {
-        // TODO: 編集対象のレコードの情報を持つTodoモデルのインスタンスを取得
         $todo = $this->todo->find($id);
+        // TODO: 編集対象のレコードの情報を持つTodoモデルのインスタンスを取得
 
         // dd($todo);
         return view('todo.edit', ['todo' => $todo]);
@@ -83,22 +85,27 @@ class TodoController extends Controller
     public function update(TodoRequest $request, $id) 
     // 第1引数: リクエスト情報の取得　第2引数: ルートパラメータの取得
     {
-        // TODO: リクエストされた値を取得
         $inputs = $request->all();
+        // TODO: リクエストされた値を取得
         // dd($inputs);
         $todo = $this->todo->find($id);
+
         $todo->fill($inputs)->save();
+        // オブジェクトの状態をDBに保存するupdate文を実行
 
         return redirect()->route('todo.show', $todo->id);
     }
+    
 
 
     public function delete($id)
     {
         // dd('削除のルート実行！');
-        // TODO: 削除対象のレコードの情報を持つTodoモデルのインスタンスを取得
         $todo = $this->todo->find($id);
+        // TODO: 削除対象のレコードの情報を持つTodoモデルのインスタンスを取得
+
         $todo->delete();
+
         return redirect()->route('todo.index');
 
     }
